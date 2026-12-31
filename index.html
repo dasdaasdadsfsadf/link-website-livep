@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corporate Portal - PoC</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #eef2f7;
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+.login {
+    background: white;
+    padding: 32px;
+    width: min(320px, 80vw);
+    border-radius: 12px;
+    box-shadow: 0 8px 30px #00000015;
+}
+input, button {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    box-sizing: border-box;
+    border-radius: 6px;
+    border: 1px solid #ccd2da;
+}
+button {
+    background: #1559a5;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+.notice { color: #667085; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="login">
+    <h2>Corporate Portal</h2>
+    <p class="notice">Proof of concept — demo credentials only.</p>
+
+    <form id="loginForm">
+        <label for="username">Username</label>
+        <input id="username" required>
+
+        <label for="password">Password</label>
+        <input id="password" type="password" required>
+
+        <button type="submit">Sign in</button>
+    </form>
+
+    <p id="result" role="status"></p>
+</div>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const valid =
+        document.getElementById("username").value === "demo" &&
+        document.getElementById("password").value === "demo123";
+
+    document.getElementById("result").textContent =
+        valid ? "Demo login successful!" : "Invalid demo credentials";
+
+    document.getElementById("password").value = "";
+});
+</script>
+</body>
+</html>
